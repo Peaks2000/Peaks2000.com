@@ -26,13 +26,13 @@
 </head>
 <body>
 
-    <!-- Real-time clock display -->
+    
     <div id="clock"></div>
 
     <script>
         async function fetchServerTime() {
             try {
-                // Fetch server time from server_time.php
+                
                 const response = await fetch('server_time.php');
                 const data = await response.json();
                 return {
@@ -43,7 +43,7 @@
                 };
             } catch (error) {
                 console.error('Error fetching server time:', error);
-                return null; // Return null if there's an error
+                return null; 
             }
         }
 
@@ -51,10 +51,10 @@
             const serverTimeData = await fetchServerTime();
 
             if (serverTimeData) {
-                // Get user's local time
+                
                 const userTime = new Date();
 
-                // Use the server's minutes and seconds, but the user's hour and date
+                
                 const combinedTime = new Date(
                     serverTimeData.date.getFullYear(),
                     serverTimeData.date.getMonth(),
@@ -64,14 +64,14 @@
                     serverTimeData.second
                 );
 
-                // Format time to display
+                
                 const hours = String(combinedTime.getHours()).padStart(2, '0');
                 const minutes = String(combinedTime.getMinutes()).padStart(2, '0');
                 const seconds = String(combinedTime.getSeconds()).padStart(2, '0');
 
                 document.getElementById('clock').textContent = `${hours}:${minutes}:${seconds}`;
             } else {
-                // In case of error, fall back to displaying user local time
+                
                 const now = new Date();
                 const hours = String(now.getHours()).padStart(2, '0');
                 const minutes = String(now.getMinutes()).padStart(2, '0');
@@ -80,9 +80,9 @@
             }
         }
 
-        // Call updateClock every second
+        
         setInterval(updateClock, 1000);
-        updateClock(); // Initial call to display immediately
+        updateClock(); 
     </script>
 
 </body>

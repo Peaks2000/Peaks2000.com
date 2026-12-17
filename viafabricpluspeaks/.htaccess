@@ -1,0 +1,12 @@
+RewriteEngine On
+
+# Keep the HTTP challenge reachable when Let's Encrypt renews the certificate.
+RewriteRule ^\.well-known/acme-challenge/ - [END]
+
+# Only the old project URL and plain HTTP requests need a redirect.
+RewriteCond %{HTTP_HOST} ^(?:www\.)?peaks2000\.com(?::[0-9]+)?$ [NC,OR]
+RewriteCond %{HTTPS} !=on
+RewriteRule ^(?:index\.html)?$ https://viafabricpluspeaks.peaks2000.com/ [R=301,L]
+
+RewriteCond %{HTTPS} !=on
+RewriteRule ^assets/icon\.png$ https://viafabricpluspeaks.peaks2000.com/assets/icon.png [R=301,L]

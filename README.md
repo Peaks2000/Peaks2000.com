@@ -13,3 +13,5 @@ DuckDuckGo Search(Works great as a web startpage especially for PeaksBrowser ðŸ˜
 OG page my first ever project!
 
 Mobile optimised page 
+
+ViaFabricPlusPeaks page!

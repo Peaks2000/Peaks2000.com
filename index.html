@@ -106,7 +106,21 @@
         }
 
         
-        a {
+        footer {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding-bottom: 20px;
+        }
+
+        footer details { width: 178px; }
+        footer summary { cursor: pointer; }
+        footer summary::-webkit-details-marker { display: none; }
+        footer summary::after { content: " ▾"; }
+        footer details[open] summary::after { content: " ▴"; }
+        footer details a { margin-top: 10px; }
+
+        a, footer summary {
             display: inline-block;
             margin-top: 20px; 
             padding: 10px 20px;
@@ -121,7 +135,7 @@
             margin-right: 5px; 
         }
 
-        a:hover {
+        a:hover, footer summary:hover {
             background-color: #ff3333; 
             transform: scale(1.05); 
             box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3); 
@@ -133,6 +147,10 @@
             .search-button {
                 filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1)); 
             }
+        }
+        footer details a, footer summary {
+            display: block;
+            padding-inline: 10px;
         }
     </style>
     <script>
@@ -179,6 +197,11 @@
 
     <footer>
         <a href="https://github.com/Peaks2000">GitHub</a>
+        <details>
+            <summary>Other projects</summary>
+            <a href="https://github.com/Peaks2000/ViaProxyPeaks">ViaProxyPeaks</a>
+            <a href="https://github.com/Peaks2000/meshtastic-rust">meshtastic-rust</a>
+        </details>
     </footer>
 </body>
 </html>

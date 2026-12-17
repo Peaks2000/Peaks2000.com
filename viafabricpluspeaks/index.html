@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="canonical" href="https://viafabricpluspeaks.peaks2000.com/">
+    <meta name="robots" content="index,follow,max-image-preview:large">
     <title>ViaFabricPlusPeaks</title>
     <meta name="description" content="ViaFabricPlusPeaks is ViaFabricPlus with the ability to join Xbox Friends, LAN worlds, Bedrock Realms and Bedrock Servers.">
     <link rel="icon" href="assets/icon.png">
@@ -136,6 +138,54 @@
                 filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
             }
         }
+
+        .platforms {
+            display: flex;
+            justify-content: center;
+            gap: clamp(5px, 2vw, 14px);
+            margin: 20px auto 30px;
+            padding: 0 8px;
+        }
+
+        .platforms a {
+            margin: 0;
+            padding: 10px clamp(6px, 2.5vw, 20px);
+            font-size: clamp(14px, 4.5vw, 16px);
+        }
+
+        @media (max-width: 400px) {
+            h1 { font-size: 8.5vw; }
+            .platforms { gap: 4px; padding: 0 4px; }
+            .platforms a { padding: 12px 1.5vw; font-size: min(4.15vw, 16px); }
+            a:hover, summary:hover { transform: none; }
+        }
+
+        .guide {
+            max-width: 760px;
+            margin: 25px auto;
+            padding: 0 12px;
+        }
+
+        .guide figure { margin: 0 auto 28px; }
+        .guide figcaption { font-weight: bold; line-height: 1.5; margin: 0 0 8px; }
+        .guide .screen { position: relative; }
+        .guide img { display: block; width: 100%; height: auto; }
+        .guide .screen::after, .guide .account::before {
+            content: "";
+            position: absolute;
+            left: var(--x);
+            top: var(--y);
+            width: var(--w);
+            height: var(--h);
+            outline: 3px solid #ff5555;
+            pointer-events: none;
+        }
+        .guide .account::before {
+            left: 70.36%;
+            top: 18.75%;
+            width: 13.09%;
+            height: 7.18%;
+        }
     </style>
     <script>
 
@@ -212,13 +262,6 @@
         </form>
     </div>
 
-    <nav>
-        <a href="https://modrinth.com/mod/viafabricpluspeaks">Modrinth Downloads</a>
-        <a href="https://curseforge.com/minecraft/mc-mods/viafabricpluspeaks">CurseForge Downloads</a>
-        <a href="https://github.com/Peaks2000/ViaFabricPlusPeaks">GitHub</a>
-        <a id="notes" href="https://github.com/Peaks2000/ViaFabricPlusPeaks/releases/tag/6.10.0">releases</a>
-    </nav>
-
     <main>
         <details>
             <summary>How to Join a LAN world!</summary>
@@ -226,13 +269,50 @@
         </details>
         <details>
             <summary>How to Join a Bedrock Friends' worlds!</summary>
-            <div class="search-bar">install the mod from releases then launch Minecraft click on "ViaFabricPlus" then in the top right you should see settings scroll down and click Add bedrock account sign in with your Mircrosoft account then back out into the main ViaFabricPlus menu  you should see "Server Lists" click it then Click "Bedrock friends &amp; LAN" then the Bedrock Friends' worlds should show up</div>
+            <div class="guide">
+                <figure>
+                    <figcaption>1. Play Multiplayer → ViaFabricPlus</figcaption>
+                    <div class="screen" style="--x:0.91%; --y:1.56%; --w:17.82%; --h:6.25%">
+                        <img src="assets/friends/multiplayer.png" width="1100" height="640" loading="lazy" alt="Play Multiplayer → ViaFabricPlus">
+                    </div>
+                </figure>
+                <figure>
+                    <figcaption>2. Settings</figcaption>
+                    <div class="screen" style="--x:59.64%; --y:92.19%; --w:17.82%; --h:6.25%">
+                        <img src="assets/friends/viafabricplus.png" width="1100" height="640" loading="lazy" alt="Settings">
+                    </div>
+                </figure>
+                <figure>
+                    <figcaption>3. Bedrock → Click to set account for Bedrock Edition<br>sign in with your Microsoft account</figcaption>
+                    <div class="screen account" style="--x:17.64%; --y:27.50%; --w:64.73%; --h:5.62%">
+                        <img src="assets/friends/bedrock.png" width="1100" height="640" loading="lazy" alt="Bedrock → Click to set account for Bedrock Edition">
+                    </div>
+                </figure>
+                <figure>
+                    <figcaption>4. Back → Back → Bedrock Friends</figcaption>
+                    <div class="screen" style="--x:0.91%; --y:9.06%; --w:17.82%; --h:6.25%">
+                        <img src="assets/friends/multiplayer.png" width="1100" height="640" loading="lazy" alt="Back → Back → Bedrock Friends">
+                    </div>
+                </figure>
+                <figure>
+                    <figcaption>5. Xbox friend → Join world</figcaption>
+                    <div class="screen" style="--x:31.82%; --y:92.19%; --w:36.36%; --h:6.25%">
+                        <img src="assets/friends/join-world.png" width="1100" height="640" loading="lazy" alt="Xbox friend → Join world">
+                    </div>
+                </figure>
+            </div>
         </details>
     </main>
 
     <footer>
         <a href="https://github.com/Peaks2000/ViaFabricPlusPeaks/issues">fork issue tracker</a>
         <a href="https://peaks2000.com/">Peaks2000</a>
+        <nav class="platforms" aria-label="Downloads">
+            <a href="https://github.com/Peaks2000/ViaFabricPlusPeaks">GitHub</a>
+            <a href="https://modrinth.com/mod/viafabricpluspeaks">Modrinth</a>
+            <a href="https://www.curseforge.com/minecraft/mc-mods/viafabricpluspeaks">CurseForge</a>
+            <a id="notes" href="https://github.com/Peaks2000/ViaFabricPlusPeaks/releases/tag/6.10.0">releases</a>
+        </nav>
     </footer>
 
     <script>
